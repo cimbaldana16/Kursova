@@ -1,14 +1,11 @@
 <?php
 require __DIR__ . '/includes/auth.php';
 require __DIR__ . '/includes/functions.php';
-
 $user = require_role();
 $isAdmin = $user['role'] === 'admin';
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_role('admin');
     require_csrf();
-
     if (($_POST['action'] ?? '') === 'delete') {
         query('DELETE FROM announcements WHERE id = ?', [(int) $_POST['id']]);
         set_flash('Оголошення видалено.');
@@ -25,9 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     redirect('announcements.php');
 }
-
 $items = query('SELECT * FROM announcements ORDER BY created_at DESC, id DESC')->fetchAll();
-
 $title = 'Оголошення';
 require __DIR__ . '/includes/header.php';
 ?>
