@@ -111,3 +111,65 @@ button.danger { color: var(--danger); }
 .form-actions { display: flex; gap: 16px; align-items: center; }
 .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 16px; }
 .filters label { flex: 0 1 260px; }
+
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+thead th { color: var(--muted); font-size: 14px; }
+.actions { white-space: nowrap; }
+.actions form { display: inline; margin-left: 12px; }
+.plain { margin: 0; padding: 0; list-style: none; }
+
+.average { font-weight: 700; font-variant-numeric: tabular-nums; }
+.grade { display: inline-grid; min-width: 38px; margin: 2px 4px 2px 0; padding: 3px 5px; border-radius: 4px; background: #e8efe9; text-align: center; font-weight: 600; line-height: 1.2; }
+.grade small { color: var(--muted); font-size: 11px; font-weight: 400; }
+
+.journal { width: auto; background: var(--paper); }
+.journal th, .journal td { padding: 4px; border: 1px solid var(--line); text-align: center; }
+.journal tr > :first-child { position: sticky; left: 0; min-width: 190px; padding: 4px 10px; background: var(--paper); text-align: left; }
+.journal tbody th { font-weight: 400; }
+.journal .average { min-width: 60px; }
+.journal input { width: 44px; min-height: 36px; padding: 4px; border-color: transparent; text-align: center; }
+.journal input:hover:not(:disabled) { border-color: #8d9a92; }
+.journal input:disabled { background: #edf0eb; }
+.journal input.invalid { border-color: var(--danger); background: #f8e1de; }
+.save-status { min-height: 24px; margin: 0 0 8px; color: #17452f; }
+.save-status.error { color: var(--danger); }
+
+.chart-row { display: grid; grid-template-columns: minmax(110px, 210px) 1fr 40px; gap: 12px; align-items: center; padding: 6px 0; }
+.chart-track { height: 18px; background: #e8efe9; border-radius: 3px; }
+.chart-bar { display: block; height: 100%; background: var(--board); border-radius: 3px; }
+.chart-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+
+.login-page { display: grid; min-height: 100vh; place-items: center; padding: 16px; background: var(--board); }
+.login { width: 100%; max-width: 400px; margin: 0; padding: 32px; border-top: 6px solid var(--accent); border-radius: 6px; background: var(--paper); }
+.login h1 { margin-bottom: 4px; }
+.login p { margin-top: 0; }
+.login form { display: grid; gap: 16px; }
+
+@media (max-width: 1050px) {
+    .columns, .columns.even { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media (max-width: 760px) {
+    .topbar { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; width: auto; padding: 10px 16px; }
+    .menu-button { display: block; border: 1px solid #fff; }
+    .sidebar { position: static; display: none; width: auto; padding: 8px 0 20px; }
+    .menu-open .sidebar { display: block; }
+    main { margin-left: 0; padding: 20px 16px 40px; }
+    .login { padding: 24px; }
+    h1 { font-size: 24px; }
+    .panel { padding: 16px; }
+    .counters { grid-template-columns: 1fr 1fr; }
+    .counters div:nth-child(3) { border-left: 0; }
+    .counters div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .filters label { flex: 1 1 100%; }
+    .grades, .grades tbody, .grades tr { display: block; }
+    .grades thead { display: none; }
+    .grades tr { position: relative; padding: 10px 60px 10px 0; border-bottom: 1px solid var(--line); }
+    .grades th, .grades td { display: block; padding: 0; border: 0; }
+    .grades .average { position: absolute; top: 10px; right: 0; }
+    .journal tr > :first-child { min-width: 120px; max-width: 130px; font-size: 14px; }
+    .chart-row { grid-template-columns: 1fr 40px; gap: 2px 12px; }
+    .chart-row > span:first-child { grid-column: 1 / -1; }
+}
