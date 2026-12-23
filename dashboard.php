@@ -1,13 +1,10 @@
 <?php
 require __DIR__ . '/includes/auth.php';
 require __DIR__ . '/includes/functions.php';
-
 $user = require_role();
 $student = viewed_student($user);
 $weekday = (int) date('N');
-
 $news = query('SELECT * FROM announcements ORDER BY created_at DESC, id DESC LIMIT 3')->fetchAll();
-
 // Уроки на сьогодні: для вчителя за вчителем, для учня й батьків за класом
 $today = [];
 if ($user['role'] !== 'admin') {
@@ -22,14 +19,12 @@ if ($user['role'] !== 'admin') {
         [$weekday, $byTeacher ? $user['id'] : ($student['class_id'] ?? 0)]
     )->fetchAll();
 }
-
 $chartTitles = [
     'admin' => 'Середній бал за класами',
     'teacher' => 'Середній бал у моїх класах',
     'student' => 'Мій середній бал за предметами',
     'parent' => 'Середній бал за предметами',
 ];
-
 $title = 'Головна';
 require __DIR__ . '/includes/header.php';
 child_switch($user, $student);
@@ -48,13 +43,11 @@ child_switch($user, $student);
         <div><dt>Предметів</dt><dd><?= (int) $counts['subjects'] ?></dd></div>
     </dl>
 <?php endif; ?>
-
 <div class="columns">
     <section class="panel">
         <h2><?= $chartTitles[$user['role']] ?></h2>
         <div class="chart" data-url="api/stats.php<?= $student ? '?student=' . (int) $student['id'] : '' ?>">Завантаження...</div>
     </section>
-
     <div>
         <?php if ($user['role'] !== 'admin'): ?>
             <section class="panel">
