@@ -1,11 +1,9 @@
 <?php
 require __DIR__ . '/includes/auth.php';
 require __DIR__ . '/includes/functions.php';
-
 $user = require_role('student', 'parent');
 $student = viewed_student($user);
 $studentId = (int) ($student['id'] ?? 0);
-
 $subjects = [];
 $rows = query(
     'SELECT s.name, g.value, g.grade_date FROM grades g JOIN subjects s ON s.id = g.subject_id
