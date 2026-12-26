@@ -3,6 +3,7 @@
 $menu = [
     'dashboard.php' => ['Головна', ['admin', 'teacher', 'student', 'parent']],
     'schedule.php' => ['Розклад', ['admin', 'teacher', 'student', 'parent']],
+    'homework.php' => ['Домашні завдання', ['teacher', 'student', 'parent']],
     'users.php' => ['Користувачі', ['admin']],
     'classes.php' => ['Класи і предмети', ['admin']],
 ];

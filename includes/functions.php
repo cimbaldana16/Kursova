@@ -53,3 +53,52 @@ function teaches(int $teacherId, int $classId, int $subjectId): bool
         [$teacherId, $classId, $subjectId]
     )->fetch();
 }
+
+// Діти, прив'язані до облікового запису батьків
+function parent_children(int $parentId): array
+{
+    return query(
+        'SELECT u.*, c.name AS class_name
+         FROM parent_student ps
+         JOIN users u ON u.id = ps.student_id
+         LEFT JOIN classes c ON c.id = u.class_id
+         WHERE ps.parent_id = ?
+         ORDER BY u.full_name',
+        [$parentId]
+    )->fetchAll();
+}
+
+// Учень, дані якого показуємо: сам учень або вибрана дитина для батьків
+function viewed_student(array $user): ?array
+{
+    if ($user['role'] === 'student') {
+        return $user;
+    }
+    if ($user['role'] !== 'parent') {
+        return null;
+    }
+
+    $children = parent_children((int) $user['id']);
+    $wanted = (int) ($_GET['student'] ?? 0);
+    foreach ($children as $child) {
+        if ((int) $child['id'] === $wanted) {
+            return $child;
+        }
+    }
+    return $children[0] ?? null;
+}
+
+// Перемикач між дітьми, якщо їх кілька
+function child_switch(array $user, ?array $student): void
+{
+    if ($user['role'] !== 'parent' || !$student) {
+        return;
+    }
+    echo '<nav class="tabs" aria-label="Вибір дитини">';
+    foreach (parent_children((int) $user['id']) as $child) {
+        $active = $child['id'] === $student['id'] ? ' class="active" aria-current="true"' : '';
+        echo '<a' . $active . ' href="?student=' . (int) $child['id'] . '">'
+            . e($child['full_name']) . ', ' . e($child['class_name']) . '</a>';
+    }
+    echo '</nav>';
+}
