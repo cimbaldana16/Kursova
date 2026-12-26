@@ -16,6 +16,13 @@ function format_date(string $date): string
     return date('d.m.Y', strtotime($date));
 }
 
+// Перевіряє, що рядок є справжньою датою у форматі РРРР-ММ-ДД
+function is_date(string $value): bool
+{
+    $date = DateTime::createFromFormat('!Y-m-d', $value);
+    return $date && $date->format('Y-m-d') === $value;
+}
+
 function set_flash(string $text, string $type = 'success'): void
 {
     $_SESSION['flash'] = ['text' => $text, 'type' => $type];
