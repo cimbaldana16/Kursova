@@ -6,7 +6,7 @@ CREATE DATABASE IF NOT EXISTS school_system CHARACTER SET utf8mb4 COLLATE utf8mb
 USE school_system;
 
 SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS homework, absences, grades, lessons, parent_student, users, subjects, classes;
+DROP TABLE IF EXISTS announcements, homework, absences, grades, lessons, parent_student, users, subjects, classes;
 SET FOREIGN_KEY_CHECKS = 1;
 
 CREATE TABLE classes (
@@ -87,6 +87,15 @@ CREATE TABLE homework (
     FOREIGN KEY (class_id) REFERENCES classes (id),
     FOREIGN KEY (subject_id) REFERENCES subjects (id),
     FOREIGN KEY (teacher_id) REFERENCES users (id)
+) ENGINE=InnoDB;
+
+CREATE TABLE announcements (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    author_id INT NOT NULL,
+    title VARCHAR(150) NOT NULL,
+    body TEXT NOT NULL,
+    created_at DATETIME NOT NULL,
+    FOREIGN KEY (author_id) REFERENCES users (id)
 ) ENGINE=InnoDB;
 
 -- Демонстраційні дані. Усі імена вигадані, пароль для всіх: school2026
@@ -1417,4 +1426,9 @@ INSERT INTO homework (class_id, subject_id, teacher_id, due_date, description) V
 (4, 9, 7, '2026-12-25', 'Створити таблицю з формулами в електронному редакторі.'),
 (1, 2, 2, '2026-12-28', 'Прочитати оповідання і скласти план.'),
 (4, 10, 8, '2026-12-28', 'Позначити на контурній карті найбільші річки.');
+
+INSERT INTO announcements (author_id, title, body, created_at) VALUES
+(1, 'Батьківські збори', 'Збори для 7-А і 8-Б відбудуться 23 грудня о 18:00 в актовій залі.', '2026-12-15 10:20:00'),
+(1, 'Олімпіада з математики', 'Записатися можна в учителя математики до 23 грудня.', '2026-12-18 12:05:00'),
+(1, 'Новорічний концерт', 'Концерт відбудеться 24 грудня о 13:00. Репетиція 23 грудня після п''ятого уроку.', '2026-12-21 09:00:00');
 
